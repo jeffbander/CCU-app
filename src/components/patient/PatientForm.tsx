@@ -107,7 +107,7 @@ export function PatientForm({ onClose }: PatientFormProps) {
                   value={patientName}
                   onChange={(e) => setPatientName(e.target.value)}
                   required
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   placeholder="Last, First"
                 />
               </div>
@@ -119,7 +119,7 @@ export function PatientForm({ onClose }: PatientFormProps) {
                   type="text"
                   value={mrn}
                   onChange={(e) => setMrn(e.target.value)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   placeholder="E123456"
                 />
               </div>
@@ -130,7 +130,7 @@ export function PatientForm({ onClose }: PatientFormProps) {
                 <select
                   value={service}
                   onChange={(e) => setService(e.target.value as ServiceType)}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 >
                   <option value="CCU">CCU</option>
                   <option value="Cath">Cath</option>
@@ -150,7 +150,7 @@ export function PatientForm({ onClose }: PatientFormProps) {
                 onChange={(e) => setClinicalNotes(e.target.value)}
                 required
                 rows={12}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent font-mono text-sm"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 font-mono text-sm"
                 placeholder="Paste progress notes, H&P, labs, vitals, medication list, procedure notes..."
               />
               <p className="mt-1 text-sm text-gray-500">
@@ -177,7 +177,7 @@ export function PatientForm({ onClose }: PatientFormProps) {
               <button
                 type="submit"
                 disabled={isAnalyzing || !patientName || !clinicalNotes}
-                className="px-4 py-2 bg-primary text-white rounded-md hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2"
+                className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2"
               >
                 {isAnalyzing ? (
                   <>
