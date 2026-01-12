@@ -40,57 +40,102 @@ export function CensusTable() {
   }
 
   return (
-    <div className="bg-white rounded-lg shadow overflow-hidden">
-      <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-gray-200">
+    <div className="bg-white rounded-lg shadow">
+      <div className="overflow-x-scroll">
+        <table className="divide-y divide-gray-200" style={{ minWidth: '2400px' }}>
           <thead className="bg-gray-50">
             <tr>
-              <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-24">
                 Service
               </th>
-              <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-40">
                 Patient
               </th>
-              <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-24">
                 MRN
               </th>
-              <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-56">
                 Primary Diagnosis
               </th>
-              <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-64">
                 Clinical Status
               </th>
-              <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-72">
                 Disposition Considerations
               </th>
-              <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-48">
                 Strike Action
+              </th>
+              <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-20">
+                Acuity
+              </th>
+              <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-64">
+                Barriers to Downgrade
+              </th>
+              <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-56">
+                Pending Procedures
+              </th>
+              <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-32">
+                Projected Days
+              </th>
+              <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-72">
+                Trajectory
               </th>
             </tr>
           </thead>
           <tbody className="bg-white divide-y divide-gray-200">
             {patients.map((patient) => (
               <tr key={patient._id} className="hover:bg-gray-50">
-                <td className="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900">
+                <td className="px-4 py-3 text-sm font-medium text-gray-900">
                   {patient.service}
                 </td>
-                <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900">
+                <td className="px-4 py-3 text-sm text-gray-900">
                   {patient.patientName}
                 </td>
-                <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-500">
+                <td className="px-4 py-3 text-sm text-gray-500">
                   {patient.mrn || "-"}
                 </td>
-                <td className="px-4 py-3 text-sm text-gray-900 max-w-xs">
+                <td className="px-4 py-3 text-sm text-gray-900">
                   {patient.analysis?.primaryDiagnosis || "-"}
                 </td>
-                <td className="px-4 py-3 text-sm text-gray-900 max-w-xs">
+                <td className="px-4 py-3 text-sm text-gray-900">
                   {patient.analysis?.clinicalStatus || "-"}
                 </td>
-                <td className="px-4 py-3 text-sm text-gray-900 max-w-sm">
+                <td className="px-4 py-3 text-sm text-gray-900">
                   {patient.analysis?.dispositionConsiderations || "-"}
                 </td>
-                <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-900">
+                <td className="px-4 py-3 text-sm text-gray-900">
                   {patient.analysis?.strikeAction || "-"}
+                </td>
+                <td className="px-4 py-3 text-sm text-gray-900 text-center">
+                  {patient.analysis?.acuityScore || "-"}
+                </td>
+                <td className="px-4 py-3 text-sm text-gray-900">
+                  {patient.analysis?.barriersToDowngrade?.join(", ") || "-"}
+                </td>
+                <td className="px-4 py-3 text-sm text-gray-900">
+                  {patient.analysis?.pendingProcedures?.join(", ") || "-"}
+                </td>
+                <td className="px-4 py-3 text-sm text-center">
+                  {patient.analysis?.estimatedIcuLos ? (() => {
+                    const days = Math.round((patient.analysis.estimatedIcuLos.minDays + patient.analysis.estimatedIcuLos.maxDays) / 2);
+                    let colorClass = "";
+                    if (days <= 2) {
+                      colorClass = "bg-green-100 text-green-800";
+                    } else if (days <= 9) {
+                      colorClass = "bg-yellow-100 text-yellow-800";
+                    } else {
+                      colorClass = "bg-red-100 text-red-800";
+                    }
+                    return (
+                      <span className={`px-2 py-1 rounded-full font-medium ${colorClass}`}>
+                        {days}
+                      </span>
+                    );
+                  })() : "-"}
+                </td>
+                <td className="px-4 py-3 text-sm text-gray-900">
+                  {patient.analysis?.trajectoryAssessment || "-"}
                 </td>
               </tr>
             ))}
