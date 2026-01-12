@@ -4,6 +4,7 @@ import { useUser, SignInButton, SignOutButton } from "@clerk/nextjs";
 import { useState } from "react";
 import { PatientForm } from "@/components/patient/PatientForm";
 import { CensusTable } from "@/components/census/CensusTable";
+import { StatsCards } from "@/components/census/StatsCards";
 import { ExportButton } from "@/components/export/ExportButton";
 
 export default function Home() {
@@ -68,7 +69,10 @@ export default function Home() {
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="px-4 sm:px-6 lg:px-8 py-8">
+        {/* Stats Cards */}
+        <StatsCards />
+
         {/* Action Bar */}
         <div className="flex justify-between items-center mb-6">
           <div className="flex items-center space-x-4">
@@ -95,8 +99,10 @@ export default function Home() {
           <ExportButton />
         </div>
 
-        {/* Census Table */}
-        <CensusTable />
+        {/* Census Table - Full width with scroll */}
+        <div className="w-full">
+          <CensusTable />
+        </div>
 
         {/* Add Patient Modal */}
         {showAddPatient && (

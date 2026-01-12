@@ -1,12 +1,20 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 
-// Service types matching the screenshot
+// Service types - includes both app defaults and Excel import values
 export const serviceTypes = v.union(
+  // Original app values
   v.literal("Cath"),
   v.literal("EP"),
   v.literal("CCU"),
-  v.literal("Team C/ADS")
+  v.literal("Team C/ADS"),
+  // Excel import values
+  v.literal("CARDIOLOGY M"),
+  v.literal("CTH"),
+  v.literal("MED"),
+  v.literal("VAS"),
+  v.literal("Gen Med"),
+  v.literal("GEN MED TEAC")
 );
 
 // Strike action categories with color coding
